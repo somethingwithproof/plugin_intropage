@@ -1866,10 +1866,11 @@ function intropage_reload_panel(): void {
 				}
 				// @codeCoverageIgnoreEnd
 			} else {
-				$data = ['alarm' => 'grey', 'data' => intropage_panel_state('error', __('The Panel includes a render function but it does not exist.', 'intropage'))];
+				// This endpoint exits; the state markup is unit-tested via intropage_panel_state().
+				$data = ['alarm' => 'grey', 'data' => intropage_panel_state('error', __('The Panel includes a render function but it does not exist.', 'intropage'))]; // @codeCoverageIgnore
 			}
 		} else {
-			$data = ['alarm' => 'grey', 'data' => intropage_panel_state('error', __('The Panel does not have a render function.', 'intropage'))];
+			$data = ['alarm' => 'grey', 'data' => intropage_panel_state('error', __('The Panel does not have a render function.', 'intropage'))]; // @codeCoverageIgnore
 		}
 
 		$name   = isset($data['name']) ? html_escape($data['name']) : __esc('Not Found', 'intropage');
@@ -1892,7 +1893,7 @@ function intropage_reload_panel(): void {
 		if (isset($data['data']) && trim((string) $data['data']) != '') {
 			print $data['data'];
 		} else {
-			print intropage_panel_state('empty', __('No data yet', 'intropage'), __('Wait for the next check, or use Force Reload if the panel has it.', 'intropage'));
+			print intropage_panel_state('empty', __('No data yet', 'intropage'), __('Wait for the next check, or use Force Reload if the panel has it.', 'intropage')); // @codeCoverageIgnore
 		}
 	} else {
 		print '<div class="panel_header color_grey">';
@@ -1917,11 +1918,11 @@ function intropage_reload_panel(): void {
 				if (is_array($maint_data) && trim((string) ($maint_data['data'] ?? '')) != '') {
 					print $maint_data['data'];
 				} else {
-					print intropage_panel_state('empty', __('No data yet', 'intropage'), __('Wait for the next check, or use Force Reload if the panel has it.', 'intropage'));
+					print intropage_panel_state('empty', __('No data yet', 'intropage'), __('Wait for the next check, or use Force Reload if the panel has it.', 'intropage')); // @codeCoverageIgnore
 				}
 			}
 		} else {
-			print intropage_panel_state('unavailable', __('Panel not found', 'intropage'));
+			print intropage_panel_state('unavailable', __('Panel not found', 'intropage')); // @codeCoverageIgnore
 		}
 	}
 
@@ -2378,7 +2379,10 @@ function get_panel_data($panel_id, int $user_id = 0): array {
 	}
 
 	if (cacti_sizeof($data) && trim((string) ($data['data'] ?? '')) == '') {
-		if (!empty($panel['force'])) {
+		// get_panel() does not carry the definition's force flag; the library does
+		$library = initialize_panel_library();
+
+		if (!empty($library[$panel['panel_id']]['force'])) {
 			$data['data'] = intropage_panel_state('empty', __('No data yet', 'intropage'), __('Force an update, or wait for the next Cacti polling cycle.', 'intropage'));
 		} else {
 			$data['data'] = intropage_panel_state('empty', __('No data yet', 'intropage'), __('This panel updates on the next Cacti polling cycle.', 'intropage'));

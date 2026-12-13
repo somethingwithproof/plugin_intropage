@@ -1003,8 +1003,6 @@ function busiest_interface_util($panel, $user_id): void {
 
 	$lines = get_panel_lines_count($panel['height'], $user_id);
 
-	include_once($config['base_path'] . '/lib/api_data_source.php');
-
 	$panel['alarm'] = 'grey';
 
 	$console_access = get_console_access($user_id);
@@ -1049,6 +1047,11 @@ function busiest_interface_util($panel, $user_id): void {
 			AND value > 0
 			AND time > DATE_SUB(NOW(), INTERVAL 5 MINUTE)
 			ORDER BY value DESC');
+
+		// Cacti's interface speed lookup is needed only when there are rows to rate
+		if (is_array($result) && cacti_sizeof($result)) {
+			include_once($config['base_path'] . '/lib/api_data_source.php');
+		}
 
 		$perc = busiest_interface_percentages(is_array($result) ? $result : []);
 

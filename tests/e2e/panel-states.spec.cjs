@@ -69,3 +69,33 @@ for (const { theme, palette } of themes) {
 		expect(spacing[0]).toBe('34px 6px 12px 10px 12px');
 	});
 }
+
+test('a card whose first load fails shows the error state instead of loading for ever', async ({ page }) => {
+	test.skip(!existsSync(resolve(core, 'include/js/jquery.js')), 'the Cacti core scripts are not available');
+
+	const fixture = readFileSync(resolve(root, 'tests/fixtures/Ui/panel-states.html'), 'utf8');
+	const loading = fixture.match(/<div class='intropage_state intropage_state_loading'[^]*?<\/div>/)[0];
+	const error = fixture.match(/<div class='intropage_state intropage_state_error'[^]*?<\/div>/)[0];
+
+	await page.route('http://panel-states.test/plugins/intropage/intropage.php**', route => route.fulfill({ status: 500, body: '' }));
+	await page.setContent('<!DOCTYPE html><div id="main"><div id="overlay"><div id="overlay_detail"></div></div><div id="intropage_main"></div>' +
+		`<div id="main_container"><ul id="panel_container" class="container_col_3"><li id="panel_5" class="panel_1_1 grid_item"><div class="panel_wrapper">${loading}</div></li></ul></div></div>`);
+	await page.addScriptTag({ url: 'http://panel-states.test/include/js/jquery.js' });
+	await page.addScriptTag({ url: 'http://panel-states.test/include/js/jquery-ui.js' });
+	await page.evaluate(errorState => {
+		Object.assign(window, {
+			urlPath: 'http://panel-states.test/', pageName: 'intropage.php', csrfMagicToken: 'token', dashboard_id: 1, panels: {},
+			intropage_autorefresh: 0, intropage_drag: true, intropage_square: true, fullPage: false,
+			intropage_panel_quarter_width: '25%', intropage_panel_third_width: '33%', intropage_panel_half_width: '50%',
+			intropage_text_data_error: errorState, intropage_text_close: 'Close', intropage_text_panel_details: 'Details',
+			Pace: { stop() {} }, applySkin() {}, ajaxAnchors() {}, checkForRedirects() {}, clearAllTimeouts() {},
+			getPresentHTTPErrorOrRedirect() {}, loadUrl() {}, loadPageNoHeader() {},
+		});
+	}, error);
+	await page.addScriptTag({ url: 'http://panel-states.test/plugin/js/cards.js' });
+	await page.addScriptTag({ url: 'http://panel-states.test/plugin/js/intropage.js' });
+	await page.evaluate(() => { reload_panel('5', false, false); });
+
+	await expect(page.locator('#panel_5 .panel_wrapper .intropage_state_error')).toHaveText('Error reading new data');
+	await expect(page.locator('#panel_5 .intropage_state_loading')).toHaveCount(0);
+});
