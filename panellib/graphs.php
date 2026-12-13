@@ -393,7 +393,7 @@ function graph_host($panel, $user_id, $timespan = 0): void {
 			$panel['data'] = intropage_prepare_graph($graph, $user_id);
 		} else {
 			unset($graph);
-			$panel['data'] = __('Waiting for data', 'intropage');
+			$panel['data'] = intropage_panel_state('empty', __('Waiting for data', 'intropage'));
 		}
 	} else {
 		$panel['data'] = intropage_panel_state('denied', __('You don\'t have permissions to any hosts', 'intropage'));

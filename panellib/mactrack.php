@@ -220,7 +220,7 @@ function mactrack_sites($panel, $user_id): void {
 
 			$panel['data'] .= '</table>';
 		} else {
-			$panel['data'] = __('No mactrack sites found', 'intropage');
+			$panel['data'] = intropage_panel_state('empty', __('No mactrack sites found', 'intropage'));
 		}
 	} else {
 		$panel['data'] = intropage_panel_state('denied', __('You don\'t have plugin permission', 'intropage'));

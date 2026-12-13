@@ -270,7 +270,7 @@ function cpuload($panel, $user_id, $timespan = 0): void {
 		} else {
 			unset($graph);
 
-			$panel['data'] = __('Waiting for data', 'intropage');
+			$panel['data'] = intropage_panel_state('empty', __('Waiting for data', 'intropage'));
 		}
 	}
 
@@ -500,7 +500,7 @@ function boost_history($panel, $user_id, $timespan = 0): void {
 		$panel['data'] = intropage_prepare_graph($graph, $user_id);
 	} else {
 		unset($graph);
-		$panel['data'] = __('Waiting for data', 'intropage');
+		$panel['data'] = intropage_panel_state('empty', __('Waiting for data', 'intropage'));
 	}
 
 	save_panel_result($panel, $user_id);
@@ -907,7 +907,7 @@ function extrem($panel, $user_id): void {
 
 		$panel['data'] .= '</table>';
 	} else {
-		$panel['data'] .= __('Waiting for data', 'intropage');
+		$panel['data'] = intropage_panel_state('empty', __('Waiting for data', 'intropage'));
 	}
 
 	save_panel_result($panel, $user_id);

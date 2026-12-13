@@ -240,7 +240,7 @@ function top5_ping($panel, $user_id): void {
 
 			$panel['data'] .= '</table>';
 		} else {
-			$panel['data'] = __('Waiting for data', 'intropage');
+			$panel['data'] = intropage_panel_state('empty', __('Waiting for data', 'intropage'));
 		}
 	} else {
 		$panel['data'] = intropage_panel_state('denied', __('You don\'t have permissions to any hosts', 'intropage'));
@@ -322,7 +322,7 @@ function top5_availability($panel, $user_id): void {
 
 			$panel['data'] .= '</table>';
 		} else {
-			$panel['data'] = __('Waiting for data', 'intropage');
+			$panel['data'] = intropage_panel_state('empty', __('Waiting for data', 'intropage'));
 		}
 	} else {
 		$panel['data'] = intropage_panel_state('denied', __('You don\'t have permissions to any hosts', 'intropage'));
@@ -404,7 +404,7 @@ function top5_polltime($panel, $user_id): void {
 
 			$panel['data'] .= '</table>';
 		} else {
-			$panel['data'] = __('Waiting for data', 'intropage');
+			$panel['data'] = intropage_panel_state('empty', __('Waiting for data', 'intropage'));
 		}
 	} else {
 		$panel['data'] = intropage_panel_state('denied', __('You don\'t have permissions to any hosts', 'intropage'));
@@ -491,7 +491,7 @@ function top5_pollratio($panel, $user_id): void {
 
 			$panel['data'] .= '</table>';
 		} else {
-			$panel['data'] = __('Waiting for data', 'intropage');
+			$panel['data'] = intropage_panel_state('empty', __('Waiting for data', 'intropage'));
 		}
 	} else {
 		$panel['data'] = intropage_panel_state('denied', __('You don\'t have permissions to any hosts', 'intropage'));

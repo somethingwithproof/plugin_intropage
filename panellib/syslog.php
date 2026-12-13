@@ -390,10 +390,10 @@ function plugin_syslog($panel, $user_id, $timespan = 0): void {
 
 			$panel['data'] = intropage_prepare_graph($graph, $user_id);
 		} else {
-			$panel['data'] = 'Waiting for data';
+			$panel['data'] = intropage_panel_state('empty', __('Waiting for data', 'intropage'));
 		}
 	} else {
-		$panel['data']  = __('Syslog plugin not installed/running', 'intropage');
+		$panel['data']  = intropage_panel_state('unavailable', __('Syslog plugin not installed/running', 'intropage'));
 		unset($graph['line']);
 	}
 
@@ -497,10 +497,10 @@ function plugin_syslog_levels($panel, $user_id, $timespan = 0): void {
 
 			$panel['data'] = intropage_prepare_graph($graph, $user_id);
 		} else {
-			$panel['data'] = 'Waiting for data';
+			$panel['data'] = intropage_panel_state('empty', __('Waiting for data', 'intropage'));
 		}
 	} else {
-		$panel['data']  = __('Syslog plugin not installed/running', 'intropage');
+		$panel['data']  = intropage_panel_state('unavailable', __('Syslog plugin not installed/running', 'intropage'));
 		unset($graph['bar']);
 	}
 
@@ -543,7 +543,7 @@ function plugin_syslog_devices($panel, $user_id, $timespan = 0): void {
 
 	if (api_plugin_is_enabled('syslog')) {
 		if (!intropage_syslog_connect()) {
-			$panel['data'] = __('Waiting for data', 'intropage');
+			$panel['data'] = intropage_panel_state('empty', __('Waiting for data', 'intropage'));
 			save_panel_result($panel, $user_id);
 
 			return;
@@ -580,10 +580,10 @@ function plugin_syslog_devices($panel, $user_id, $timespan = 0): void {
 
 			$panel['data'] .= '</table>';
 		} else {
-			$panel['data'] = __('Waiting for data', 'intropage');
+			$panel['data'] = intropage_panel_state('empty', __('Waiting for data', 'intropage'));
 		}
 	} else {
-		$panel['data'] = __('Syslog plugin is not enabled', 'intropage');
+		$panel['data'] = intropage_panel_state('unavailable', __('Syslog plugin is not enabled', 'intropage'));
 	}
 	save_panel_result($panel, $user_id);
 }

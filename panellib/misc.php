@@ -380,7 +380,7 @@ function webseer($panel, $user_id): void {
 
 	if (!api_plugin_is_enabled('webseer')) {
 		$panel['alarm']  = 'yellow';
-		$panel['data']   = __('Plugin Webseer isn\'t installed or started', 'intropage');
+		$panel['data']   = intropage_panel_state('unavailable', __('Plugin Webseer isn\'t installed or started', 'intropage'));
 		$panel['detail'] = false;
 	} else {
 		$all  = db_fetch_cell('SELECT COUNT(*) FROM plugin_webseer_urls');
@@ -548,7 +548,7 @@ function servcheck($panel, $user_id): void {
 
 	if (!api_plugin_is_enabled('servcheck')) {
 		$panel['alarm']  = 'yellow';
-		$panel['data']   = __('Plugin Servcheck isn\'t installed or started', 'intropage');
+		$panel['data']   = intropage_panel_state('unavailable', __('Plugin Servcheck isn\'t installed or started', 'intropage'));
 		$panel['detail'] = false;
 	} else {
 		$ok   = 0;

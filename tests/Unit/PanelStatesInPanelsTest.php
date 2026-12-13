@@ -15,7 +15,7 @@
 
 require_once __DIR__ . '/../../includes/functions.php';
 
-foreach (['alert', 'analyze', 'busiest', 'graphs', 'mactrack', 'misc', 'top5'] as $file) {
+foreach (['alert', 'analyze', 'busiest', 'graphs', 'mactrack', 'misc', 'poller', 'syslog', 'system', 'thold', 'top5'] as $file) {
 	require_once __DIR__ . '/../../panellib/' . $file . '.php';
 }
 
@@ -53,7 +53,7 @@ function states_render(string $function, array $rows = []): string {
 		return $kind === 'assoc' || $kind === 'row' ? [] : '';
 	};
 
-	$function(['id' => 1, 'panel_id' => $function, 'data' => '', 'alarm' => 'grey', 'height' => 'normal'], 7);
+	$function(['id' => 1, 'panel_id' => $function, 'name' => $function, 'data' => '', 'alarm' => 'grey', 'height' => 'normal'], 7);
 
 	foreach (array_reverse($GLOBALS['__test_db_calls']) as $call) {
 		if (strpos($call['sql'], 'SET data = ?') !== false) {
@@ -74,7 +74,7 @@ beforeEach(function () {
 });
 
 afterEach(function () {
-	unset($GLOBALS['__test_query'], $GLOBALS['__test_simple_perms'], $GLOBALS['__test_allowed_devices'], $GLOBALS['__test_enabled_plugins']);
+	unset($GLOBALS['__test_query'], $GLOBALS['__test_simple_perms'], $GLOBALS['__test_allowed_devices'], $GLOBALS['__test_enabled_plugins'], $GLOBALS['user_auth_realm_filenames']);
 
 	$GLOBALS['__test_config']  = [];
 	$GLOBALS['__test_request'] = [];
@@ -102,6 +102,36 @@ describe('a busiest panel without data', function () {
 	})->with(['busiest_load', 'busiest_hdd', 'busiest_uptime', 'busiest_interface_util']);
 });
 
+describe('a panel with nothing to show yet', function () {
+	it('waits for data in the shared empty state', function (string $function, string $text) {
+		$GLOBALS['__test_simple_perms']    = true;
+		$GLOBALS['__test_enabled_plugins'] = ['mactrack' => true, 'syslog' => true, 'thold' => true];
+
+		// the user holds the plugin realms the panels check
+		$GLOBALS['user_auth_realm_filenames'] = ['mactrack_view_sites.php' => 120, 'thold_graph.php' => 130];
+
+		expect(states_render($function))->toBe(intropage_panel_state('empty', $text));
+	})->with([
+		['alert_host', 'Waiting for data'],
+		['analyse_ds_stats', 'Waiting for data'],
+		['graph_host', 'Waiting for data'],
+		['graph_thold', 'Waiting for data'],
+		['mactrack_sites', 'No mactrack sites found'],
+		['poller_stat', 'Waiting for data'],
+		['poller_output_items', 'Waiting for data'],
+		['plugin_syslog_devices', 'Waiting for data'],
+		['boost_history', 'Waiting for data'],
+		['cpuload', 'Waiting for data'],
+		['extrem', 'Waiting for data'],
+		['plugin_syslog', 'Waiting for data'],
+		['plugin_syslog_levels', 'Waiting for data'],
+		['top5_ping', 'Waiting for data'],
+		['top5_availability', 'Waiting for data'],
+		['top5_polltime', 'Waiting for data'],
+		['top5_pollratio', 'Waiting for data'],
+	]);
+});
+
 describe('a panel whose data source is unavailable', function () {
 	it('says so while DSStats is disabled', function (string $function) {
 		$GLOBALS['__test_config']['dsstats_enable'] = '';
@@ -118,6 +148,12 @@ describe('a panel whose data source is unavailable', function () {
 		['mactrack', 'MacTrack Plugin not Installed/Running'],
 		['mactrack_sites', 'MacTrack Plugin not Installed/Running'],
 		['maint', 'Maint plugin is not installed/enabled'],
+		['webseer', 'Plugin Webseer isn\'t installed or started'],
+		['servcheck', 'Plugin Servcheck isn\'t installed or started'],
+		['thold_event', 'Plugin Thold isn\'t installed or started'],
+		['plugin_syslog', 'Syslog plugin not installed/running'],
+		['plugin_syslog_levels', 'Syslog plugin not installed/running'],
+		['plugin_syslog_devices', 'Syslog plugin is not enabled'],
 	]);
 });
 

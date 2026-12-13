@@ -390,7 +390,7 @@ function poller_stat($panel, $user_id, $timespan = 0): void {
 
 		$panel['data'] = intropage_prepare_graph($graph, $user_id);
 	} else {
-		$panel['data'] = __('Waiting for data', 'intropage');
+		$panel['data'] = intropage_panel_state('empty', __('Waiting for data', 'intropage'));
 	}
 
 	save_panel_result($panel, $user_id);
@@ -604,7 +604,7 @@ function poller_output_items($panel, $user_id, $timespan = 0): void {
 
 		$panel['data'] = intropage_prepare_graph($graph, $user_id);
 	} else {
-		$panel['data'] = __('Waiting for data', 'intropage');
+		$panel['data'] = intropage_panel_state('empty', __('Waiting for data', 'intropage'));
 	}
 
 	save_panel_result($panel, $user_id);

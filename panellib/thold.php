@@ -179,7 +179,7 @@ function thold_event($panel, $user_id): void {
 
 	if (!intropage_thold_events_available()) {
 		$panel['alarm']  = 'yellow';
-		$panel['data']   = __('Plugin Thold isn\'t installed or started', 'intropage');
+		$panel['data']   = intropage_panel_state('unavailable', __('Plugin Thold isn\'t installed or started', 'intropage'));
 		$panel['detail'] = false;
 	} elseif (!intropage_user_realm_auth('thold_graph.php', (int) $user_id)) {
 		$panel['alarm'] = 'grey';
@@ -379,7 +379,7 @@ function graph_thold($panel, $user_id, $timespan = 0): void {
 			$panel['data'] = intropage_prepare_graph($graph, $user_id);
 		} else {
 			unset($graph);
-			$panel['data'] = __('Waiting for data', 'intropage');
+			$panel['data'] = intropage_panel_state('empty', __('Waiting for data', 'intropage'));
 		}
 	} else {
 		$panel['data'] = intropage_panel_state('denied', __('You don\'t have plugin permission', 'intropage'));

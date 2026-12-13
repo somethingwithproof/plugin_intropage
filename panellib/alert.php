@@ -242,7 +242,7 @@ function alert_host($panel, $user_id): void {
 				$panel['data'] .= '<br/>' . __('More records, use detail window', 'intropage');
 			}
 		} else {
-			$panel['data'] = __('Waiting for data', 'intropage');
+			$panel['data'] = intropage_panel_state('empty', __('Waiting for data', 'intropage'));
 		}
 	} else {
 		$panel['data'] = intropage_panel_state('denied', __('You don\'t have permissions to any hosts', 'intropage'));
