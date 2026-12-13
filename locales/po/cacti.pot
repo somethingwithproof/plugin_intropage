@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti \n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-13 01:46+0000\n"
+"POT-Creation-Date: 2026-12-13 01:51+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Cacti Developers <developers@cacti.net>>\n"
 "Language-Team: Cacti Developers <developers@cacti.net>\n"
@@ -345,6 +345,38 @@ msgid "Reload Panel"
 msgstr ""
 
 #: includes/functions.php
+msgid "No data to show"
+msgstr ""
+
+#: includes/functions.php
+msgid "You do not have permission to see this"
+msgstr ""
+
+#: includes/functions.php
+msgid "The data source for this panel is unavailable"
+msgstr ""
+
+#: includes/functions.php
+msgid "The panel could not be loaded"
+msgstr ""
+
+#: includes/functions.php
+msgid "Loading"
+msgstr ""
+
+#: includes/functions.php panellib/analyze.php panellib/busiest.php
+msgid "Panel needs DS stats enabled."
+msgstr ""
+
+#: includes/functions.php panellib/busiest.php
+msgid "Please enable and configure DS stats"
+msgstr ""
+
+#: includes/functions.php panellib/busiest.php
+msgid "Ask admin to enable DS stats"
+msgstr ""
+
+#: includes/functions.php
 msgid "Drag to reorder"
 msgstr ""
 
@@ -369,10 +401,6 @@ msgid "Disable panel"
 msgstr ""
 
 #: includes/functions.php
-msgid "Panel not found"
-msgstr ""
-
-#: includes/functions.php
 msgid "This panel is unavailable because its required plugin is disabled."
 msgstr ""
 
@@ -389,7 +417,15 @@ msgid "Not Found"
 msgstr ""
 
 #: includes/functions.php
-msgid "No Data Found.  Either wait for next check, <br/>or use the Force Reload if available."
+msgid "No data yet"
+msgstr ""
+
+#: includes/functions.php
+msgid "Wait for the next check, or use Force Reload if the panel has it."
+msgstr ""
+
+#: includes/functions.php
+msgid "Panel not found"
 msgstr ""
 
 #: includes/functions.php
@@ -441,11 +477,11 @@ msgid "%s Days"
 msgstr ""
 
 #: includes/functions.php
-msgid "No Data Present.  Either Force Update, or wait for next Cacti Polling cycle."
+msgid "Force an update, or wait for the next Cacti polling cycle."
 msgstr ""
 
 #: includes/functions.php
-msgid "No Data Present.  This Panel does not allow for Forced Updates.  You will have to wait until the Cacti's Poller to perform the check."
+msgid "This panel updates on the next Cacti polling cycle."
 msgstr ""
 
 #: includes/functions.php
@@ -1502,10 +1538,6 @@ msgstr ""
 msgid "DS stats: "
 msgstr ""
 
-#: panellib/analyze.php panellib/busiest.php panellib/pulse.php
-msgid "Panel needs DS stats enabled."
-msgstr ""
-
 #: panellib/analyze.php
 msgid "DS all records "
 msgstr ""
@@ -1709,14 +1741,6 @@ msgstr ""
 
 #: panellib/busiest.php
 msgid "Ports with the highest interface utilization"
-msgstr ""
-
-#: panellib/busiest.php panellib/pulse.php
-msgid "Please enable and configure DS stats"
-msgstr ""
-
-#: panellib/busiest.php panellib/pulse.php
-msgid "Ask admin to enable DS stats"
 msgstr ""
 
 #: panellib/busiest.php panellib/top5.php
