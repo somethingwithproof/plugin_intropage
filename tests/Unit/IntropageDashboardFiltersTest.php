@@ -575,9 +575,10 @@ describe('passing filter values to panels', function () {
 		$GLOBALS['intropage_panel_library_stale'] = true;
 
 		expect($filtered)->toContain('<li id="panel_3" class="panel_1_1 grid_item" data-filters="site">')
-			->and($filtered)->toContain('<div class="intropage_filter_loading" title="Filtered by Site: Prague"><i class="fa fa-spinner fa-spin"></i></div>')
+			->and($filtered)->toContain(intropage_panel_state('loading', '', 'Filtered by Site: Prague'))
 			->and($plain)->toContain('data-filters="site"')
-			->and($plain)->not->toContain('intropage_filter_loading');
+			->and($plain)->toContain(intropage_panel_state('loading'))
+			->and($plain)->not->toContain('Filtered by');
 	});
 });
 

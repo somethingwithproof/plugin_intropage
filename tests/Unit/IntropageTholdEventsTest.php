@@ -144,7 +144,7 @@ describe('thold_event', function () {
 		thold_event(['id' => 1, 'height' => 'normal', 'data' => '', 'alarm' => 'green'], 601);
 
 		expect($GLOBALS['__test_thold_logs'])->toBe([])
-			->and(thold_events_saved()[0])->toBe('Without events yet');
+			->and(thold_events_saved()[0])->toBe(intropage_panel_state('empty', 'Without events yet'));
 	});
 
 	it('shows no events to a user without the Thold realm', function () {
@@ -155,7 +155,7 @@ describe('thold_event', function () {
 		thold_event(['id' => 1, 'height' => 'normal', 'data' => '', 'alarm' => 'green'], 601);
 
 		expect($GLOBALS['__test_thold_logs'])->toBe([])
-			->and(thold_events_saved())->toBe(['You don\'t have plugin permission', 'grey']);
+			->and(thold_events_saved())->toBe([intropage_panel_state('denied', 'You don\'t have plugin permission'), 'grey']);
 	});
 
 	it('reports Thold as unavailable when the plugin is disabled', function () {

@@ -183,7 +183,7 @@ function thold_event($panel, $user_id): void {
 		$panel['detail'] = false;
 	} elseif (!intropage_user_realm_auth('thold_graph.php', (int) $user_id)) {
 		$panel['alarm'] = 'grey';
-		$panel['data']  = __('You don\'t have plugin permission', 'intropage');
+		$panel['data']  = intropage_panel_state('denied', __('You don\'t have plugin permission', 'intropage'));
 	} else {
 		$data = intropage_thold_event_rows((int) $user_id, $lines);
 
@@ -233,7 +233,7 @@ function thold_event($panel, $user_id): void {
 
 			$panel['data'] .= '</table>';
 		} else {
-			$panel['data'] = __('Without events yet', 'intropage');
+			$panel['data'] = intropage_panel_state('empty', __('Without events yet', 'intropage'));
 		}
 	}
 
@@ -279,7 +279,7 @@ function graph_thold($panel, $user_id, $timespan = 0): void {
 
 	if (!api_plugin_is_enabled('thold')) {
 		$panel['alarm'] = 'grey';
-		$panel['data']  = __('Thold plugin not installed/running', 'intropage');
+		$panel['data']  = intropage_panel_state('unavailable', __('Thold plugin not installed/running', 'intropage'));
 	} elseif (intropage_user_realm_auth('thold_graph.php', (int) $user_id)) {
 		if ($timespan == 0) {
 			if (isset($_SESSION['sess_user_id'])) {
@@ -382,7 +382,7 @@ function graph_thold($panel, $user_id, $timespan = 0): void {
 			$panel['data'] = __('Waiting for data', 'intropage');
 		}
 	} else {
-		$panel['data'] = __('You don\'t have plugin permission', 'intropage');
+		$panel['data'] = intropage_panel_state('denied', __('You don\'t have plugin permission', 'intropage'));
 	}
 
 	save_panel_result($panel, $user_id);

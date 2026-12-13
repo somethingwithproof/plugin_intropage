@@ -245,7 +245,7 @@ function alert_host($panel, $user_id): void {
 			$panel['data'] = __('Waiting for data', 'intropage');
 		}
 	} else {
-		$panel['data'] = __('You don\'t have permissions to any hosts', 'intropage');
+		$panel['data'] = intropage_panel_state('denied', __('You don\'t have permissions to any hosts', 'intropage'));
 	}
 
 	save_panel_result($panel, $user_id);

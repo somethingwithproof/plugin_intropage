@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Panel states fixture</title></head>
+<body>
+	<main style="padding:20px;max-width:1080px;margin:auto">
+		<ul id="panel_container" class="container_col_3">
+			<li class="panel_1_1 grid_item"><div class="panel_wrapper"><header class="ccCardHeader color_grey"><h2 class="ccTitle">Bottom Ping</h2></header><div class="panel_data ccCardBody"><div class='intropage_state intropage_state_empty' role='status'><i class='intropage_state_icon fa fa-inbox' aria-hidden='true'></i><p class='intropage_state_text'>No data yet</p><p class='intropage_state_hint'>Force an update, or wait for the next Cacti polling cycle.</p></div></div></div></li>
+			<li class="panel_1_1 grid_item"><div class="panel_wrapper"><header class="ccCardHeader color_grey"><h2 class="ccTitle">Host alerts</h2></header><div class="panel_data ccCardBody"><div class='intropage_state intropage_state_denied' role='status'><i class='intropage_state_icon fa fa-lock' aria-hidden='true'></i><p class='intropage_state_text'>You don&apos;t have permissions to any hosts</p></div></div></div></li>
+			<li class="panel_1_1 grid_item"><div class="panel_wrapper"><header class="ccCardHeader color_grey"><h2 class="ccTitle">Busiest CPU</h2></header><div class="panel_data ccCardBody"><div class='intropage_state intropage_state_unavailable' role='status'><i class='intropage_state_icon fa fa-plug' aria-hidden='true'></i><p class='intropage_state_text'>Panel needs DS stats enabled.</p><p class='intropage_state_hint'><a class='pic' href='/cacti/settings.php?tab=data'>Please enable and configure DS stats</a></p></div></div></div></li>
+			<li class="panel_1_1 grid_item"><div class="panel_wrapper"><header class="ccCardHeader color_red"><h2 class="ccTitle">Degraded Devices</h2></header><div class="panel_data ccCardBody"><div class='intropage_state intropage_state_error' role='alert'><i class='intropage_state_icon fa fa-exclamation-triangle' aria-hidden='true'></i><p class='intropage_state_text'>Error reading new data</p></div></div></div></li>
+			<li class="panel_1_1 grid_item"><div class="panel_wrapper"><header class="ccCardHeader color_grey"><h2 class="ccTitle">Site Map</h2></header><div class="panel_data ccCardBody"><div class='intropage_state intropage_state_loading' role='status'><i class='intropage_state_icon fa fa-spinner fa-spin' aria-hidden='true'></i><p class='intropage_state_text'>Loading</p><p class='intropage_state_hint'>Filtered by Site: Prague</p></div></div></div></li>
+			<li class="panel_1_1 grid_item"><div class="panel_wrapper"><header class="ccCardHeader color_green"><h2 class="ccTitle">Poller Information</h2></header><div class="panel_data ccCardBody"><table class="cactiTable"><tr><td>Pollers: 1</td></tr></table></div></div></li>
+		</ul>
+	</main>
+</body>
+</html>

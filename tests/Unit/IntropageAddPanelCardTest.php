@@ -76,7 +76,7 @@ describe('intropage_action_add_panel_card', function () {
 
 		expect($reply['success'])->toBeTrue()
 			->and($reply['id'])->toBe(3)
-			->and($reply['html'])->toBe('<li id="panel_3" class="panel_1_1 grid_item"><div class="panel_wrapper"></div></li>')
+			->and($reply['html'])->toBe('<li id="panel_3" class="panel_1_1 grid_item"><div class="panel_wrapper">' . intropage_panel_state('loading') . '</div></li>')
 			->and(intropage_card_inserts())->toHaveCount(1)
 			->and(array_slice(intropage_card_inserts()[0]['params'], 0, 3))->toBe(['3', 911, '2']);
 	});

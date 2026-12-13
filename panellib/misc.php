@@ -350,7 +350,7 @@ function maint($panel, $user_id): void {
 			}
 		}
 	} else {
-		$panel['data'] = __('Maint plugin is not installed/enabled', 'intropage');
+		$panel['data'] = intropage_panel_state('unavailable', __('Maint plugin is not installed/enabled', 'intropage'));
 	}
 
 	save_panel_result($panel, $user_id);

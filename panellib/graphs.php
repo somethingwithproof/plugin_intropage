@@ -160,7 +160,7 @@ function graph_data_source($panel, $user_id): void {
 			unset($graph);
 		}
 	} else {
-		$panel['data'] = __('You don\'t have permissions to any hosts', 'intropage');
+		$panel['data'] = intropage_panel_state('denied', __('You don\'t have permissions to any hosts', 'intropage'));
 	}
 
 	save_panel_result($panel, $user_id);
@@ -249,7 +249,7 @@ function graph_host_template($panel, $user_id): void {
 
 		unset($graph);
 	} else {
-		$panel['data'] = __('You don\'t have permissions to any hosts', 'intropage');
+		$panel['data'] = intropage_panel_state('denied', __('You don\'t have permissions to any hosts', 'intropage'));
 	}
 
 	save_panel_result($panel, $user_id);
@@ -396,7 +396,7 @@ function graph_host($panel, $user_id, $timespan = 0): void {
 			$panel['data'] = __('Waiting for data', 'intropage');
 		}
 	} else {
-		$panel['data'] = __('You don\'t have permissions to any hosts', 'intropage');
+		$panel['data'] = intropage_panel_state('denied', __('You don\'t have permissions to any hosts', 'intropage'));
 	}
 
 	save_panel_result($panel, $user_id);

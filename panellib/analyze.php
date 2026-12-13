@@ -287,7 +287,7 @@ function analyse_log($panel, $user_id): void {
 
 	if (!$log['size'] || empty($log['lines'])) {
 		$panel['alarm'] = 'red';
-		$panel['data']  = __('Log file not accessible or empty', 'intropage');
+		$panel['data']  = intropage_panel_state('unavailable', __('Log file not accessible or empty', 'intropage'));
 	} else {
 		$error  = 0;
 		$ecount = 0;
@@ -1180,7 +1180,7 @@ function analyse_ds_stats($panel, $user_id, $timespan = 0): void {
 	}
 
 	if (read_config_option('dsstats_enable') != 'on') {
-		$panel['data']  = __('Panel needs DS stats enabled.', 'intropage') . '<br/>';
+		$panel['data']  = intropage_panel_state('unavailable', __('Panel needs DS stats enabled.', 'intropage'));
 		$panel['alarm'] = 'grey';
 		unset($graph);
 	} else {

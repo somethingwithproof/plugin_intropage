@@ -377,7 +377,7 @@ it('says when there is nothing to show', function () {
 	[$html, $alarm] = pulse_test_render();
 
 	expect($alarm)->toBe('grey')
-		->and($html)->toContain('pulseEmpty');
+		->and($html)->toContain('intropage_state_empty');
 });
 
 it('keeps the ticker browser fixture in step with the panel output', function () {

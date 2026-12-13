@@ -113,7 +113,7 @@ function mactrack($panel, $user_id): void {
 
 	if (!api_plugin_is_enabled('mactrack')) {
 		$panel['alarm'] = 'grey';
-		$panel['data']  = __('MacTrack Plugin not Installed/Running', 'intropage');
+		$panel['data']  = intropage_panel_state('unavailable', __('MacTrack Plugin not Installed/Running', 'intropage'));
 	} elseif (intropage_user_realm_auth('mactrack_view_sites.php', (int) $user_id) || intropage_user_realm_auth('mactrack_devices.php', (int) $user_id)) {
 		// mactrack is running and you have permission
 		$m_all  = db_fetch_cell('SELECT COUNT(host_id) FROM mac_track_devices');
@@ -150,7 +150,7 @@ function mactrack($panel, $user_id): void {
 
 		$panel['data'] = intropage_prepare_graph($graph, $user_id);
 	} else {
-		$panel['data'] =  __('You don\'t have plugin permission', 'intropage');
+		$panel['data'] = intropage_panel_state('denied', __('You don\'t have plugin permission', 'intropage'));
 	}
 
 	save_panel_result($panel, $user_id);
@@ -184,7 +184,7 @@ function mactrack_sites($panel, $user_id): void {
 
 	if (!api_plugin_is_enabled('mactrack')) {
 		$panel['alarm'] = 'grey';
-		$panel['data']  = __('MacTrack Plugin not Installed/Running', 'intropage');
+		$panel['data']  = intropage_panel_state('unavailable', __('MacTrack Plugin not Installed/Running', 'intropage'));
 	} elseif (intropage_user_realm_auth('mactrack_view_sites.php', (int) $user_id) || intropage_user_realm_auth('mactrack_devices.php', (int) $user_id)) {
 		$panel['data'] = '<table class="cactiTable">' .
 			'<tr class="tableHeader">' .
@@ -223,7 +223,7 @@ function mactrack_sites($panel, $user_id): void {
 			$panel['data'] = __('No mactrack sites found', 'intropage');
 		}
 	} else {
-		$panel['data'] =  __('You don\'t have plugin permission', 'intropage');
+		$panel['data'] = intropage_panel_state('denied', __('You don\'t have plugin permission', 'intropage'));
 	}
 
 	save_panel_result($panel, $user_id);

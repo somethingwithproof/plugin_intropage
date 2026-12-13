@@ -69,7 +69,7 @@ it('reads MacTrack for a panel user holding either realm', function (string $fn,
 	$fn(['id' => 1, 'height' => 'normal', 'data' => '', 'alarm' => 'green'], 601);
 
 	expect($GLOBALS['__test_mactrack_reads'])->toBeGreaterThan(0)
-		->and(mactrack_realm_saved_data())->not->toBe('You don\'t have plugin permission');
+		->and(mactrack_realm_saved_data())->not->toBe(intropage_panel_state('denied', 'You don\'t have plugin permission'));
 })->with([
 	'mactrack, viewer'       => ['mactrack', [121 => true]],
 	'mactrack, admin'        => ['mactrack', [120 => true]],
@@ -83,5 +83,5 @@ it('refuses a panel user holding neither realm', function (string $fn) {
 	$fn(['id' => 1, 'height' => 'normal', 'data' => '', 'alarm' => 'green'], 601);
 
 	expect($GLOBALS['__test_mactrack_reads'])->toBe(0)
-		->and(mactrack_realm_saved_data())->toBe('You don\'t have plugin permission');
+		->and(mactrack_realm_saved_data())->toBe(intropage_panel_state('denied', 'You don\'t have plugin permission'));
 })->with(['mactrack', 'mactrack_sites']);

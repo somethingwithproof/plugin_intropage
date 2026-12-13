@@ -1396,7 +1396,12 @@ function reload_panel(panel_id, forced_update, refresh) {
 
 		// Reload failed: the header (and its spinning glyph) is not replaced, so clear the spin here.
 		$('#reloadid_'+panel_id+' i').removeClass('fa-spin');
-		$('#panel_'+panel_id).find('.panel_data').html(intropage_text_data_error);
+
+		// A card that never loaded has no body yet; its loading state gives way to the error.
+		var $card = $('#panel_'+panel_id);
+		var $body = $card.find('.panel_data');
+
+		($body.length ? $body : $card.find('.panel_wrapper')).html(intropage_text_data_error);
 	});
 }
 

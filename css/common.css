@@ -568,12 +568,6 @@
 	padding-left: 18px;
 }
 
-.cmdEmpty {
-	padding: 16px 6px;
-	text-align: center;
-	opacity: .8;
-}
-
 /* ---- Overview panels ---- */
 
 /* Data Source Ticker: compact items on one line, wrapping when it is full. */
@@ -635,10 +629,6 @@
 
 .pulseTick--bad .pulseTickDelta {
 	color: color-mix(in srgb, var(--cc-sev-down, #cc0000) 30%, currentColor);
-}
-
-.pulseEmpty {
-	padding: 8px 6px;
 }
 
 /* Panel palette: the side drawer listing the panels a user can add. It sits
@@ -787,4 +777,65 @@
 .intropage_resizing {
 	opacity: 0.85;
 	user-select: none;
+}
+
+/* Card spacing: every panel uses the same header height and body padding
+   whatever the theme. A theme changes them through these properties. */
+.panel_wrapper {
+	--intropage-card-header-height: 34px;
+	--intropage-card-padding: 6px 12px 10px;
+}
+
+.panel_wrapper > .ccCardHeader {
+	min-height: var(--intropage-card-header-height);
+}
+
+.panel_wrapper > .panel_data {
+	padding: var(--intropage-card-padding);
+}
+
+/* The shared panel states (intropage_panel_state()): no data, no permission,
+   data source unavailable, error and loading look and read the same in every
+   panel. The text keeps the theme's colour so it stays readable; only the
+   icon is tinted. */
+.intropage_state {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 4px;
+	min-height: 120px;
+	padding: 16px 8px;
+	box-sizing: border-box;
+	text-align: center;
+}
+
+.intropage_state_icon {
+	margin-bottom: 4px;
+	font-size: 22px;
+	opacity: 0.6;
+}
+
+.intropage_state_text,
+.intropage_state_hint {
+	margin: 0;
+	max-width: 36em;
+}
+
+.intropage_state_text {
+	font-weight: 600;
+}
+
+.intropage_state_hint {
+	font-size: 12px;
+}
+
+.intropage_state_unavailable .intropage_state_icon {
+	color: var(--cc-sev-warn, #d9830f);
+	opacity: 1;
+}
+
+.intropage_state_error .intropage_state_icon {
+	color: var(--cc-sev-down, #cc0000);
+	opacity: 1;
 }

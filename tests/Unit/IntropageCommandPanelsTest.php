@@ -478,7 +478,7 @@ describe('site map', function () {
 
 		command_site_map(command_test_panel('double'), 5);
 
-		expect(command_test_saved()['data'])->toBe('No sites with visible devices')
+		expect(command_test_saved()['data'])->toBe(intropage_panel_state('empty', 'No sites with visible devices'))
 			->and(command_test_saved()['alarm'])->toBe('grey');
 	});
 });

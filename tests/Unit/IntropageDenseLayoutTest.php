@@ -83,7 +83,7 @@ it('prints the panel shell with the span class of its width and stored height', 
 	$html = (string) ob_get_clean();
 
 	// a favourite graph is always a normal quarter panel
-	expect($html)->toBe('<li id="panel_42" class="panel_1_1 grid_item"><div class="panel_wrapper"></div></li>');
+	expect($html)->toBe('<li id="panel_42" class="panel_1_1 grid_item"><div class="panel_wrapper">' . intropage_panel_state('loading') . '</div></li>');
 });
 
 it('builds the panel grid classes of each layout', function (string $layout, bool $wide, string $class) {

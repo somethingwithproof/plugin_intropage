@@ -42,7 +42,7 @@ for (const { theme, palette } of themes) {
 		await expect(ticks).toHaveCount(6);
 
 		// Names, values and changes stay readable on every tinted item.
-		for (const text of await page.locator('.pulseTickName, .pulseTickDs, .pulseTickValue, .pulseTickDelta, .pulseEmpty').all()) {
+		for (const text of await page.locator('.pulseTickName, .pulseTickDs, .pulseTickValue, .pulseTickDelta, .intropage_state_text, .intropage_state_hint').all()) {
 			const contrast = await text.evaluate(elementContrast);
 			expect.soft(contrast.ratio, `${await text.innerText()} (${contrast.foreground})`).toBeGreaterThanOrEqual(4.5);
 		}

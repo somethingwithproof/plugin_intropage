@@ -27,7 +27,6 @@
 
 .panel_data {
 	color: var(--text-color-light);
-	padding: 0px 4px;
 }
 
 .panel_data > div {

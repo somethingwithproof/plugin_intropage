@@ -73,7 +73,7 @@ for (const { theme, palette } of themes) {
 		if (palette) await expect(page.locator('body')).toHaveCSS('opacity', '1');
 
 		// Values, captions, pills, badges and legend text stay readable.
-		for (const text of await page.locator('.cmdKpiValue, .cmdKpiCaption, .cmdKpiNote, .cmdBadge, .cmdMapLegend > span, .cmdEmpty').all()) {
+		for (const text of await page.locator('.cmdKpiValue, .cmdKpiCaption, .cmdKpiNote, .cmdBadge, .cmdMapLegend > span, .intropage_state_text, .intropage_state_hint').all()) {
 			const contrast = await text.evaluate(elementContrast);
 			expect.soft(contrast.ratio, `${await text.innerText()} (${contrast.foreground})`).toBeGreaterThanOrEqual(4.5);
 		}

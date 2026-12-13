@@ -1063,7 +1063,7 @@ function command_site_map($panel, $user_id): void {
 		. '</div></div>';
 
 	if (!cacti_sizeof($pins) && !$missing && !$outside) {
-		$panel['data'] = __('No sites with visible devices', 'intropage');
+		$panel['data'] = intropage_panel_state('empty', __('No sites with visible devices', 'intropage'));
 	}
 
 	save_panel_result($panel, $user_id);
@@ -1109,7 +1109,7 @@ function command_degraded($panel, $user_id): void {
 
 	if (!$simple && $allowed === false) {
 		// No visible device, or none in the dashboard's site and device context.
-		$panel['data'] = '<div class="cmdEmpty">' . __('No devices to show', 'intropage') . '</div>';
+		$panel['data'] = intropage_panel_state('empty', __('No devices to show', 'intropage'));
 
 		save_panel_result($panel, $user_id);
 
@@ -1117,7 +1117,7 @@ function command_degraded($panel, $user_id): void {
 	}
 
 	if (!cacti_sizeof($hosts)) {
-		$panel['data'] = '<div class="cmdEmpty">' . __('All devices are within their alarm levels', 'intropage') . '</div>';
+		$panel['data'] = intropage_panel_state('empty', __('All devices are within their alarm levels', 'intropage'));
 
 		save_panel_result($panel, $user_id);
 

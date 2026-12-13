@@ -193,8 +193,6 @@ function register_busiest(): array {
  *              saved via save_panel_result(); the function returns no value.
  */
 function busiest_cpu($panel, $user_id): void {
-	global $config;
-
 	$lines = get_panel_lines_count($panel['height'], $user_id);
 
 	$panel['alarm'] = 'grey';
@@ -202,13 +200,7 @@ function busiest_cpu($panel, $user_id): void {
 	$console_access = get_console_access($user_id);
 
 	if (read_config_option('dsstats_enable') != 'on') {
-		$panel['data'] = __('Panel needs DS stats enabled.', 'intropage') . '<br/>';
-
-		if ($console_access) {
-			$panel['data'] .= '<a class="pic" href="' . $config['url_path'] . 'settings.php?tab=data">' . __('Please enable and configure DS stats', 'intropage') . '</a>';
-		} else {
-			$panel['data'] .= __('Ask admin to enable DS stats', 'intropage') . '</a>';
-		}
+		$panel['data'] = intropage_dsstats_state((bool) $console_access);
 
 		save_panel_result($panel, $user_id);
 
@@ -301,10 +293,10 @@ function busiest_cpu($panel, $user_id): void {
 			$panel['data'] .= '<tr class="odd"><td>' . __('Average of all allowed DS', 'intropage') . '</td><td class="right" colspan="2">' . round($avg, 2) . ' %</td></tr>';
 			$panel['data'] .= '</table>';
 		} else {
-			$panel['data'] = __('Waiting for data or you don\'t have permission for any device with this template.', 'intropage');
+			$panel['data'] = intropage_panel_state('empty', __('Waiting for data or you don\'t have permission for any device with this template.', 'intropage'));
 		}
 	} else {
-		$panel['data'] = __('You don\'t have permissions to any hosts or there isn\'t any host with this template', 'intropage');
+		$panel['data'] = intropage_panel_state('denied', __('You don\'t have permissions to any hosts or there isn\'t any host with this template', 'intropage'));
 	}
 
 	save_panel_result($panel, $user_id);
@@ -326,8 +318,6 @@ function busiest_cpu($panel, $user_id): void {
  *              saved via save_panel_result(); the function returns no value.
  */
 function busiest_load($panel, $user_id): void {
-	global $config;
-
 	$lines = get_panel_lines_count($panel['height'], $user_id);
 
 	$panel['alarm'] = 'grey';
@@ -335,13 +325,7 @@ function busiest_load($panel, $user_id): void {
 	$console_access = get_console_access($user_id);
 
 	if (read_config_option('dsstats_enable') != 'on') {
-		$panel['data'] = __('Panel needs DS stats enabled.', 'intropage') . '<br/>';
-
-		if ($console_access) {
-			$panel['data'] .= '<a class="pic" href="' . $config['url_path'] . 'settings.php?tab=data">' . __('Please enable and configure DS stats', 'intropage') . '</a>';
-		} else {
-			$panel['data'] .= __('Ask admin to enable DS stats', 'intropage') . '</a>';
-		}
+		$panel['data'] = intropage_dsstats_state((bool) $console_access);
 
 		save_panel_result($panel, $user_id);
 
@@ -422,10 +406,10 @@ function busiest_load($panel, $user_id): void {
 			$panel['data'] .= '<tr class="odd"><td>' . __('Average of all allowed DS', 'intropage') . '</td><td class="right" colspan="2">' . round($avg, 2) . '</td></tr>';
 			$panel['data'] .= '</table>';
 		} else {
-			$panel['data'] = __('Waiting for data or you don\'t have permission for any device with this template.', 'intropage');
+			$panel['data'] = intropage_panel_state('empty', __('Waiting for data or you don\'t have permission for any device with this template.', 'intropage'));
 		}
 	} else {
-		$panel['data'] = __('You don\'t have permissions to any hosts or there isn\'t any host with this template', 'intropage');
+		$panel['data'] = intropage_panel_state('denied', __('You don\'t have permissions to any hosts or there isn\'t any host with this template', 'intropage'));
 	}
 
 	save_panel_result($panel, $user_id);
@@ -448,8 +432,6 @@ function busiest_load($panel, $user_id): void {
  *              saved via save_panel_result(); the function returns no value.
  */
 function busiest_hdd($panel, $user_id): void {
-	global $config;
-
 	$lines = get_panel_lines_count($panel['height'], $user_id);
 
 	$panel['alarm'] = 'grey';
@@ -457,13 +439,7 @@ function busiest_hdd($panel, $user_id): void {
 	$console_access = get_console_access($user_id);
 
 	if (read_config_option('dsstats_enable') != 'on') {
-		$panel['data'] = __('Panel needs DS stats enabled.', 'intropage') . '<br/>';
-
-		if ($console_access) {
-			$panel['data'] .= '<a class="pic" href="' . $config['url_path'] . 'settings.php?tab=data">' . __('Please enable and configure DS stats', 'intropage') . '</a>';
-		} else {
-			$panel['data'] .= __('Ask admin to enable DS stats', 'intropage') . '</a>';
-		}
+		$panel['data'] = intropage_dsstats_state((bool) $console_access);
 
 		save_panel_result($panel, $user_id);
 
@@ -580,10 +556,10 @@ function busiest_hdd($panel, $user_id): void {
 			$panel['data'] .= '<tr class="odd"><td>' . __('Average of all allowed DS', 'intropage') . '</td><td class="right" colspan="2">' . round($avg, 2) . ' %</td></tr>';
 			$panel['data'] .= '</table>';
 		} else {
-			$panel['data'] = __('Waiting for data or you don\'t have permission for any device with this template.', 'intropage');
+			$panel['data'] = intropage_panel_state('empty', __('Waiting for data or you don\'t have permission for any device with this template.', 'intropage'));
 		}
 	} else {
-		$panel['data'] = __('You don\'t have permissions to any hosts or there isn\'t any host with this template', 'intropage');
+		$panel['data'] = intropage_panel_state('denied', __('You don\'t have permissions to any hosts or there isn\'t any host with this template', 'intropage'));
 	}
 
 	save_panel_result($panel, $user_id);
@@ -661,10 +637,10 @@ function busiest_uptime($panel, $user_id): void {
 			$panel['data'] .= '<tr class="odd"><td>' . __('Average of all allowed hosts', 'intropage') . '</td><td class="right">' . get_daysfromtime($avg / 100) . '</td></tr>';
 			$panel['data'] .= '</table>';
 		} else {
-			$panel['data'] = __('Waiting for data or you don\'t have permission for any device', 'intropage');
+			$panel['data'] = intropage_panel_state('empty', __('Waiting for data or you don\'t have permission for any device', 'intropage'));
 		}
 	} else {
-		$panel['data'] = __('You don\'t have permissions to any hosts', 'intropage');
+		$panel['data'] = intropage_panel_state('denied', __('You don\'t have permissions to any hosts', 'intropage'));
 	}
 
 	save_panel_result($panel, $user_id);
@@ -750,8 +726,6 @@ function busiest_error_average(int $ds_id, string $q_host_cond): float {
  *              saved via save_panel_result(); the function returns no value.
  */
 function busiest_traffic($panel, $user_id): void {
-	global $config;
-
 	$lines = get_panel_lines_count($panel['height'], $user_id);
 
 	$panel['alarm'] = 'grey';
@@ -761,13 +735,7 @@ function busiest_traffic($panel, $user_id): void {
 	$intropage_mb = read_user_setting('intropage_mb', read_config_option('intropage_mb'), false, $_SESSION['sess_user_id']);
 
 	if (read_config_option('dsstats_enable') != 'on') {
-		$panel['data'] = __('Panel needs DS stats enabled.', 'intropage') . '<br/>';
-
-		if ($console_access) {
-			$panel['data'] .= '<a class="pic" href="' . $config['url_path'] . 'settings.php?tab=data">' . __('Please enable and configure DS stats', 'intropage') . '</a>';
-		} else {
-			$panel['data'] .= __('Ask admin to enable DS stats', 'intropage') . '</a>';
-		}
+		$panel['data'] = intropage_dsstats_state((bool) $console_access);
 
 		save_panel_result($panel, $user_id);
 
@@ -856,10 +824,10 @@ function busiest_traffic($panel, $user_id): void {
 			$panel['data'] .= '<tr class="odd"><td>' . __('Average of all allowed DS', 'intropage') . '</td><td class="right" colspan="2">' . human_readable($avg, false,1) . ($units ?? '') . '</td></tr>';
 			$panel['data'] .= '</table>';
 		} else {
-			$panel['data'] = __('Waiting for data or you don\'t have permission for any device with this template.', 'intropage');
+			$panel['data'] = intropage_panel_state('empty', __('Waiting for data or you don\'t have permission for any device with this template.', 'intropage'));
 		}
 	} else {
-		$panel['data'] = __('You don\'t have permissions to any hosts or there isn\'t any host with this template', 'intropage');
+		$panel['data'] = intropage_panel_state('denied', __('You don\'t have permissions to any hosts or there isn\'t any host with this template', 'intropage'));
 	}
 
 	save_panel_result($panel, $user_id);
@@ -882,8 +850,6 @@ function busiest_traffic($panel, $user_id): void {
  *              saved via save_panel_result(); the function returns no value.
  */
 function busiest_interface_error($panel, $user_id): void {
-	global $config;
-
 	$lines = get_panel_lines_count($panel['height'], $user_id);
 
 	$panel['alarm'] = 'grey';
@@ -891,13 +857,7 @@ function busiest_interface_error($panel, $user_id): void {
 	$console_access = get_console_access($user_id);
 
 	if (read_config_option('dsstats_enable') != 'on') {
-		$panel['data'] = __('Panel needs DS stats enabled.', 'intropage') . '<br/>';
-
-		if ($console_access) {
-			$panel['data'] .= '<a class="pic" href="' . $config['url_path'] . 'settings.php?tab=data">' . __('Please enable and configure DS stats', 'intropage') . '</a>';
-		} else {
-			$panel['data'] .= __('Ask admin to enable DS stats', 'intropage') . '</a>';
-		}
+		$panel['data'] = intropage_dsstats_state((bool) $console_access);
 
 		save_panel_result($panel, $user_id);
 
@@ -980,10 +940,10 @@ function busiest_interface_error($panel, $user_id): void {
 			$panel['data'] .= '<tr class="odd"><td>' . __('Average of all allowed DS', 'intropage') . '</td><td class="right" colspan="2">' . human_readable($avg) . ' Err/Discard</td></tr>';
 			$panel['data'] .= '</table>';
 		} else {
-			$panel['data'] = __('Waiting for data or you don\'t have permission for any device with this template.', 'intropage');
+			$panel['data'] = intropage_panel_state('empty', __('Waiting for data or you don\'t have permission for any device with this template.', 'intropage'));
 		}
 	} else {
-		$panel['data'] = __('You don\'t have permissions to any hosts or there isn\'t any host with this template', 'intropage');
+		$panel['data'] = intropage_panel_state('denied', __('You don\'t have permissions to any hosts or there isn\'t any host with this template', 'intropage'));
 	}
 
 	save_panel_result($panel, $user_id);
@@ -1050,13 +1010,7 @@ function busiest_interface_util($panel, $user_id): void {
 	$console_access = get_console_access($user_id);
 
 	if (read_config_option('dsstats_enable') != 'on') {
-		$panel['data'] = __('Panel needs DS stats enabled.', 'intropage') . '<br/>';
-
-		if ($console_access) {
-			$panel['data'] .= '<a class="pic" href="' . $config['url_path'] . 'settings.php?tab=data">' . __('Please enable and configure DS stats', 'intropage') . '</a>';
-		} else {
-			$panel['data'] .= __('Ask admin to enable DS stats', 'intropage') . '</a>';
-		}
+		$panel['data'] = intropage_dsstats_state((bool) $console_access);
 
 		save_panel_result($panel, $user_id);
 
@@ -1147,10 +1101,10 @@ function busiest_interface_util($panel, $user_id): void {
 			$panel['data'] .= '<tr><td colspan="2">' . __('Time interval last 5 minutes', 'intropage') . '</td></tr>';
 			$panel['data'] .= '</table>';
 		} else {
-			$panel['data'] = __('Waiting for data or you don\'t have permission for any device with this template.', 'intropage');
+			$panel['data'] = intropage_panel_state('empty', __('Waiting for data or you don\'t have permission for any device with this template.', 'intropage'));
 		}
 	} else {
-		$panel['data'] = __('You don\'t have permissions to any hosts or there isn\'t any host with this template', 'intropage');
+		$panel['data'] = intropage_panel_state('denied', __('You don\'t have permissions to any hosts or there isn\'t any host with this template', 'intropage'));
 	}
 
 	save_panel_result($panel, $user_id);

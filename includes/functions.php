@@ -1645,6 +1645,74 @@ function intropage_panel_reload_button($panel_id): string {
 }
 
 /**
+ * Builds the body a panel shows when it has nothing else to show: no data
+ * yet, no permission, a data source that is unavailable, an error, or while
+ * it loads. Every panel uses it so these states look and read the same. The
+ * message and hint are plain text and are escaped here.
+ *
+ * @param string $state   'empty', 'denied', 'unavailable', 'error' or
+ *                        'loading'; anything else is shown as 'empty'.
+ * @param string $message The main line, or '' for the state's default.
+ * @param string $hint    A second, smaller line, or '' for none.
+ * @param array  $link    Optional ['url' => ..., 'text' => ...] shown as a
+ *                        link below the hint, such as the settings page that
+ *                        enables the data source.
+ *
+ * @return string The <div class='intropage_state ...'> markup.
+ */
+function intropage_panel_state(string $state, string $message = '', string $hint = '', array $link = []): string {
+	$states = [
+		'empty'       => ['fa-inbox', __('No data to show', 'intropage')],
+		'denied'      => ['fa-lock', __('You do not have permission to see this', 'intropage')],
+		'unavailable' => ['fa-plug', __('The data source for this panel is unavailable', 'intropage')],
+		'error'       => ['fa-exclamation-triangle', __('The panel could not be loaded', 'intropage')],
+		'loading'     => ['fa-spinner fa-spin', __('Loading', 'intropage')],
+	];
+
+	if (!isset($states[$state])) {
+		$state = 'empty';
+	}
+
+	[$icon, $default] = $states[$state];
+
+	$html = "<div class='intropage_state intropage_state_" . $state . "' role='" . ($state == 'error' ? 'alert' : 'status') . "'>" .
+		"<i class='intropage_state_icon fa " . $icon . "' aria-hidden='true'></i>" .
+		"<p class='intropage_state_text'>" . html_escape($message !== '' ? $message : $default) . '</p>';
+
+	if ($hint !== '') {
+		$html .= "<p class='intropage_state_hint'>" . html_escape($hint) . '</p>';
+	}
+
+	if (isset($link['url'], $link['text'])) {
+		$html .= "<p class='intropage_state_hint'><a class='pic' href='" . html_escape((string) $link['url']) . "'>" . html_escape((string) $link['text']) . '</a></p>';
+	}
+
+	return $html . '</div>';
+}
+
+/**
+ * Builds the state a DSStats panel shows while DSStats is disabled: a link
+ * to the settings that enable it for a user with console access, else a
+ * note to ask an administrator.
+ *
+ * @param bool $console_access Whether the user may open the Cacti console.
+ *
+ * @return string The panel state markup.
+ *
+ * @global array $config Cacti global configuration; used for url_path.
+ */
+function intropage_dsstats_state(bool $console_access): string {
+	global $config;
+
+	if ($console_access) {
+		return intropage_panel_state('unavailable', __('Panel needs DS stats enabled.', 'intropage'), '',
+			['url' => $config['url_path'] . 'settings.php?tab=data', 'text' => __('Please enable and configure DS stats', 'intropage')]);
+	}
+
+	return intropage_panel_state('unavailable', __('Panel needs DS stats enabled.', 'intropage'), __('Ask admin to enable DS stats', 'intropage'));
+}
+
+/**
  * Builds a dashboard panel's shared card-chrome header: the left-hand
  * drag handle, the title and the per-card tools (shrink/grow height,
  * maximize, reload, remove). The severity is conveyed with the plugin's
@@ -1760,7 +1828,7 @@ function intropage_reload_panel(): void {
 		[$panel_id, $_SESSION['sess_user_id']]);
 
 	if (is_array($panel) && cacti_sizeof($panel) && !intropage_panel_visible($panel['panel_id'])) {
-		print __('Panel not found', 'intropage');
+		print intropage_panel_state('denied');
 
 		return;
 	}
@@ -1790,7 +1858,7 @@ function intropage_reload_panel(): void {
 					// A registered (or built-in) panel whose required plugin was
 					// disabled after it was added to a dashboard must not keep
 					// executing its callback.
-					$data = ['alarm' => 'grey', 'data' => __('This panel is unavailable because its required plugin is disabled.', 'intropage')];
+					$data = ['alarm' => 'grey', 'data' => intropage_panel_state('unavailable', __('This panel is unavailable because its required plugin is disabled.', 'intropage'))];
 				} else {
 					// Reload or show the stored data, or render the panel for
 					// the dashboard's active filters and height without storing it.
@@ -1798,10 +1866,10 @@ function intropage_reload_panel(): void {
 				}
 				// @codeCoverageIgnoreEnd
 			} else {
-				$data = __('The Panel includes a render function but it does not exist.', 'intropage');
+				$data = ['alarm' => 'grey', 'data' => intropage_panel_state('error', __('The Panel includes a render function but it does not exist.', 'intropage'))];
 			}
 		} else {
-			$data = __('The Panel does not have a render function.', 'intropage');
+			$data = ['alarm' => 'grey', 'data' => intropage_panel_state('error', __('The Panel does not have a render function.', 'intropage'))];
 		}
 
 		$name   = isset($data['name']) ? html_escape($data['name']) : __esc('Not Found', 'intropage');
@@ -1824,7 +1892,7 @@ function intropage_reload_panel(): void {
 		if (isset($data['data']) && trim((string) $data['data']) != '') {
 			print $data['data'];
 		} else {
-			print __('No Data Found.  Either wait for next check, <br/>or use the Force Reload if available.', 'intropage');
+			print intropage_panel_state('empty', __('No data yet', 'intropage'), __('Wait for the next check, or use Force Reload if the panel has it.', 'intropage'));
 		}
 	} else {
 		print '<div class="panel_header color_grey">';
@@ -1849,11 +1917,11 @@ function intropage_reload_panel(): void {
 				if (is_array($maint_data) && trim((string) ($maint_data['data'] ?? '')) != '') {
 					print $maint_data['data'];
 				} else {
-					print __('No Data Found.  Either wait for next check, <br/>or use the Force Reload if available.', 'intropage');
+					print intropage_panel_state('empty', __('No data yet', 'intropage'), __('Wait for the next check, or use Force Reload if the panel has it.', 'intropage'));
 				}
 			}
 		} else {
-			print __('Panel not found', 'intropage');
+			print intropage_panel_state('unavailable', __('Panel not found', 'intropage'));
 		}
 	}
 
@@ -2311,9 +2379,9 @@ function get_panel_data($panel_id, int $user_id = 0): array {
 
 	if (cacti_sizeof($data) && trim((string) ($data['data'] ?? '')) == '') {
 		if (!empty($panel['force'])) {
-			$data['data'] = __('No Data Present.  Either Force Update, or wait for next Cacti Polling cycle.', 'intropage');
+			$data['data'] = intropage_panel_state('empty', __('No data yet', 'intropage'), __('Force an update, or wait for the next Cacti polling cycle.', 'intropage'));
 		} else {
-			$data['data'] = __('No Data Present.  This Panel does not allow for Forced Updates.  You will have to wait until the Cacti\'s Poller to perform the check.', 'intropage');
+			$data['data'] = intropage_panel_state('empty', __('No data yet', 'intropage'), __('This panel updates on the next Cacti polling cycle.', 'intropage'));
 		}
 	}
 
@@ -2599,7 +2667,7 @@ function intropage_favourite_graph(int $fav_graph_id, int $fav_graph_timespan) {
 			return [
 				'name'  => __('Favorite Graph', 'intropage'),
 				'alarm' => 'grey',
-				'data'  => __('You do not have permission to view this graph', 'intropage'),
+				'data'  => intropage_panel_state('denied', __('You do not have permission to view this graph', 'intropage')),
 			];
 		}
 
@@ -3127,11 +3195,10 @@ function intropage_create_panel(int $panel_id, int $dashboard_id): void {
 	print '<li id="panel_' . $panel_id . '" class="' . $class . ' grid_item"' . $attrs . '>';
 	print '<div class="panel_wrapper">';
 
-	// The stored result of a filtered panel is unfiltered, so the wrapper stays
-	// empty with a spinner until the reload renders it for the filters.
-	if ($filter['active']) {
-		print '<div class="intropage_filter_loading" title="' . html_escape($filter['title']) . '"><i class="fa fa-spinner fa-spin"></i></div>';
-	}
+	// Every panel loads by a reload request; until it answers the card shows
+	// the shared loading state. The stored result of a filtered panel is
+	// unfiltered, so a filtered panel names its filters while it loads.
+	print intropage_panel_state('loading', '', $filter['active'] ? (string) $filter['title'] : '');
 
 	print '</div>'; // end of wrapper
 	print '</li>';

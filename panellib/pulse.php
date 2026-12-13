@@ -395,21 +395,11 @@ function pulse_ticker_item(string $name, string $rrd_name, float $current, ?floa
  * @return void
  */
 function pulse_ticker($panel, $user_id): void {
-	global $config;
-
 	$user_id        = (int) $user_id;
 	$panel['alarm'] = 'grey';
 
 	if (read_config_option('dsstats_enable') != 'on') {
-		$panel['data'] = '<div class="pulseEmpty">' . __esc('Panel needs DS stats enabled.', 'intropage') . ' ';
-
-		if (get_console_access($user_id)) {
-			$panel['data'] .= '<a class="pic" href="' . html_escape($config['url_path'] . 'settings.php?tab=data') . '">' . __esc('Please enable and configure DS stats', 'intropage') . '</a>';
-		} else {
-			$panel['data'] .= __esc('Ask admin to enable DS stats', 'intropage');
-		}
-
-		$panel['data'] .= '</div>';
+		$panel['data'] = intropage_dsstats_state((bool) get_console_access($user_id));
 
 		save_panel_result($panel, $user_id);
 
@@ -419,7 +409,7 @@ function pulse_ticker($panel, $user_id): void {
 	$items = pulse_ticker_items($user_id);
 
 	if (!cacti_sizeof($items)) {
-		$panel['data'] = '<div class="pulseEmpty">' . __esc('No data sources to show. Pin data sources in the Intropage settings, or wait for DSStats to collect data for the devices you may see.', 'intropage') . '</div>';
+		$panel['data'] = intropage_panel_state('empty', __('No data sources to show. Pin data sources in the Intropage settings, or wait for DSStats to collect data for the devices you may see.', 'intropage'));
 
 		save_panel_result($panel, $user_id);
 

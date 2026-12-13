@@ -182,7 +182,7 @@ describe('reload and detail endpoints', function () {
 		intropage_reload_panel();
 		$output = ob_get_clean();
 
-		expect($output)->toBe('Panel not found');
+		expect($output)->toBe(intropage_panel_state('denied'));
 		expect($GLOBALS['__test_db_calls'])->toBe([]);
 	});
 

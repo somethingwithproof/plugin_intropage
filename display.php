@@ -581,7 +581,7 @@ function display_information(): bool {
 	var intropage_text_square_disable = '<?php print __esc('Hide red/yellow/green square notifications', 'intropage'); ?>';
 	var intropage_text_square_enable = '<?php print __esc('Show red/yellow/green square notifications', 'intropage'); ?>';
 
-	var intropage_text_data_error = <?php print json_encode(__('Error reading new data', 'intropage')); ?>;
+	var intropage_text_data_error = <?php print json_encode(intropage_panel_state('error', __('Error reading new data', 'intropage'))); ?>;
 	var intropage_text_close = <?php print json_encode(__('Close', 'intropage')); ?>;
 	var intropage_text_resize = <?php print json_encode(__('Drag to resize', 'intropage')); ?>;
 
